@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат</title>
+</head>
+
+<body>
+    <h1>Чат</h1>
+
+    <input type="text" id="message" placeholder="Введите сообщение">
+    <button id="send">Отправить</button>
+
+    <ul id="messages"></ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io();
+
+        const messageInput = document.getElementById('message');
+        const sendButton = document.getElementById('send');
+        const messages = document.getElementById('messages');
+
+        sendButton.addEventListener('click', () => {
+            const message = messageInput.value.trim();
+
+            if (message) {
+                socket.emit('message', message);
+                messageInput.value = '';
+            }
+        });
+
+        socket.on('message', (message) => {
+            const li = document.createElement('li');
+            li.textContent = message;
+            messages.appendChild(li);
+        });
+    </script>
+</body>
+
+</html>
